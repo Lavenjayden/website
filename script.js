@@ -3,7 +3,7 @@
    email:     used for bookings when there is no phone number
    instagram: your handle, without the @. With no phone or email, customers copy
               the request and paste it into an Instagram message to you          */
-const CONTACT = { phone: '', email: '', instagram: 'sniperdetailing' };
+const CONTACT = { phone: '', email: 'Sniperdetailing4@gmail.com', instagram: 'sniperdetailing' };
 
 const $ = id => document.getElementById(id);
 
@@ -103,7 +103,14 @@ const $ = id => document.getElementById(id);
     e.preventDefault();
     const body = encodeURIComponent(text());
     if (digits) { location.href = `sms:${digits}?&body=${body}`; return; }
-    if (CONTACT.email) { location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Detail booking')}&body=${body}`; return; }
+    if (CONTACT.email) {
+      location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Detail booking')}&body=${body}`;
+      // Some browsers have no email app set up, so offer another way to send it.
+      let copied = false;
+      try { await navigator.clipboard.writeText(text()); copied = true; } catch {}
+      $('status').textContent = `If your email app didn’t open, ${copied ? 'paste the request (it’s copied)' : 'copy the request above'} into an email to ${CONTACT.email}.`;
+      return;
+    }
     try {
       await navigator.clipboard.writeText(text());
       $('status').textContent = 'Copied. ';
@@ -122,10 +129,15 @@ const $ = id => document.getElementById(id);
 
   if (digits) link($('contact'), 'tel:' + digits, CONTACT.phone);
   if (CONTACT.email) link($('contact'), 'mailto:' + CONTACT.email, CONTACT.email);
-  if (CONTACT.instagram) {
-    link($('contact'), profile, 'Instagram @' + CONTACT.instagram);
+  if (CONTACT.email) {
+    $('ask').append('Questions first? Email ');
+    link($('ask'), 'mailto:' + CONTACT.email, CONTACT.email);
+  } else if (CONTACT.instagram) {
     $('ask').append('Questions first? Message ');
     link($('ask'), dm, '@' + CONTACT.instagram);
     $('ask').append(' on Instagram.');
+  }
+  if (CONTACT.instagram) {
+    link($('contact'), profile, 'Instagram @' + CONTACT.instagram);
   }
 }
