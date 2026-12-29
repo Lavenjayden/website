@@ -1,11 +1,47 @@
-/* ---- Your contact details. Fill these in and the site uses them everywhere. ----
-   phone:     the booking button opens a pre-written text message
-   email:     used for bookings when there is no phone number
-   instagram: your handle, without the @. With no phone or email, customers copy
-              the request and paste it into an Instagram message to you          */
-const CONTACT = { phone: '', email: 'Sniperdetailing4@gmail.com', instagram: 'sniperdetailing' };
-
+/* The wording, prices, photos and contact details are in content.js. */
 const $ = id => document.getElementById(id);
+
+if (typeof SITE === 'undefined') {
+  document.body.textContent = 'This page can’t load right now. If this is your site, content.js has a typing mistake: look for a missing quote mark or comma in your last change.';
+  throw new Error('content.js could not be read');
+}
+const CONTACT = SITE.contact;
+
+/* ---- Build the page from content.js ---- */
+{
+  const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const slug = v => String(v).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const list = (title, items) => items.length ? `<h4>${title}</h4><ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : '';
+
+  document.querySelectorAll('[data-text]').forEach(el => { el.textContent = SITE[el.dataset.text]; });
+  $('intro').textContent = SITE.intro.replaceAll('{price}', '$' + Math.min(...SITE.packages.map(p => p.price)));
+  $('top-photo').src = $('lens-photo').src = SITE.topPhoto.file;
+  $('top-photo').alt = SITE.topPhoto.describe;
+
+  $('pair').innerHTML = SITE.packages.map((p, n) => {
+    const outside = list('Exterior', p.exterior), inside = list('Interior', p.interior);
+    return `<article class="${n ? 'premium' : 'basic'}">
+      <header><h3>${esc(p.name)}</h3><p class="price">$${esc(p.price)}</p></header>
+      ${p.note ? `<p class="plus">${esc(p.note)}</p>` : ''}
+      ${n ? `<div class="cols"><div>${outside}</div><div>${inside}</div></div>` : outside + inside}
+      <a class="btn ${n ? 'white' : 'ghost'}" href="#book" data-pick="${slug(p.name)}">Choose ${esc(p.name)}</a>
+    </article>`;
+  }).join('');
+  $('addons').innerHTML = `<h3>${esc(SITE.addonsHeading)}</h3>`
+    + SITE.addons.map(a => `<p>${esc(a.name)} <b>+$${esc(a.price)}</b></p>`).join('');
+  $('addons').hidden = !SITE.addons.length;
+
+  const photo = p => `<img src="${esc(p.file)}" loading="lazy" alt="${esc(p.describe)}">`;
+  $('duo').innerHTML = SITE.sideBySide.map(photo).join('');
+  // Wide and narrow photos alternate: wide-narrow, narrow-wide, and so on.
+  $('grid').innerHTML = SITE.photos.map((p, n) =>
+    `<figure class="${n % 4 === 0 || n % 4 === 3 ? 'l' : 's'}">${photo(p)}<figcaption>${esc(p.caption)}</figcaption></figure>`).join('');
+
+  const option = (type, name, id, item, sign, on) => `<label class="opt"><input type="${type}" name="${name}" id="${id}" value="${esc(item.name)}" data-price="${esc(item.price)}"${on ? ' checked' : ''}><span>${esc(item.name)} <b>${sign}$${esc(item.price)}</b></span></label>`;
+  $('package-options').innerHTML = SITE.packages.map((p, n) => option('radio', 'package', 'p-' + slug(p.name), p, '', n === SITE.packages.length - 1)).join('');
+  $('addon-options').innerHTML = SITE.addons.map(a => option('checkbox', 'addon', 'a-' + slug(a.name), a, '+')).join('');
+  $('addon-options').closest('fieldset').hidden = !SITE.addons.length;
+}
 
 /* ---- Scope: magnifies the hero photo under it ---- */
 {

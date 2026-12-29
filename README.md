@@ -1,7 +1,29 @@
 # Sniper Detailing website
 
-A static site with no build step. Open `index.html`, or host the folder anywhere (GitHub Pages, Netlify, Cloudflare Pages).
+**To change the website, edit [`content.js`](content.js).** It holds the wording, prices, photos and contact details, with instructions inside. Prices only need changing once.
 
-- **Contact details:** set `CONTACT` at the top of `script.js`. With a phone number, the booking button opens a pre-written text. With only an email, it opens an email. With neither, it copies the request and links to an Instagram message.
-- **Prices:** in `index.html`, in the packages section and in the booking form (`data-price` and its label).
-- **Photos:** in `images/`.
+## How to edit it on GitHub
+
+1. Open `content.js` and click the pencil.
+2. Change the words between the quote marks.
+3. Click **Commit changes**.
+
+If the page shows a "can't load right now" message afterwards, a quote mark or comma is missing from the last change. Open the file's **History** to see what it looked like before.
+
+To use a new photo, upload it to the `images` folder, then type its file name in `content.js`. Photos around 1500 pixels wide load quickly and still look sharp.
+
+## Putting it online
+
+There is nothing to build or install.
+
+- **GitHub Pages:** Settings, Pages, "Deploy from a branch", `main`, `/ (root)`. Free accounts need the repository to be public.
+- **Netlify or Cloudflare Pages:** connect this repository, or upload the folder.
+
+## The other files
+
+| File | What it does |
+|---|---|
+| `index.html` | Page layout |
+| `styles.css` | Colours, fonts and spacing |
+| `script.js` | The scope, the booking form and the message customers send |
+| `images/`, `fonts/` | Photos, logo and fonts (both fonts are free for commercial use; licences included) |

@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sniper Detailing</title>
 <meta name="claude:search" content="Website for Sniper Detailing, a car detailing business. Shows a draggable scope that magnifies the paint on a blue Challenger Hellcat, the Basic and Premium packages with prices, add-ons, photos of detailed cars, and a booking form that totals the price and writes the request. Dark ink and bright blue, chrome script logo.">
-<meta name="description" content="Interior and exterior car detailing. Basic package $100, Premium package $140.">
+<meta name="description" content="Interior and exterior car detailing. See the packages, prices and recent work, and book online.">
 <meta name="theme-color" content="#0a101a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5fd0'/%3E%3Cg fill='none' stroke='white' stroke-width='2.5'%3E%3Ccircle cx='16' cy='16' r='8'/%3E%3Cpath d='M16 4v7M16 21v7M4 16h7M21 16h7'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<!-- The wording, prices and photos are in content.js, not here. -->
 <a class="skip" href="#packages">Skip to packages</a>
 
 <header class="hero" id="top">
@@ -24,8 +25,8 @@
       </div>
     </nav>
     <div class="pitch">
-      <h1>We detail what others miss</h1>
-      <p>Paint, glass, trim, vents, seams. Every package covers your car inside and out, starting at $100.</p>
+      <h1 data-text="headline"></h1>
+      <p id="intro"></p>
       <div class="actions">
         <a class="btn" href="#book">Book a detail</a>
         <a class="text-link" href="#packages">See what’s included</a>
@@ -33,9 +34,9 @@
     </div>
   </div>
   <div class="stage" id="stage">
-    <img class="stage-photo" src="images/challenger-hero.jpg" width="1641" height="1763" alt="Deep blue widebody Dodge Challenger Hellcat with a satin black hood" fetchpriority="high">
+    <img class="stage-photo" id="top-photo" alt="" fetchpriority="high">
     <button class="scope" id="scope" type="button" aria-label="Paint magnifier. Drag it, or use the arrow keys, to look closer.">
-      <span class="lens"><img src="images/challenger-hero.jpg" alt="" draggable="false"></span>
+      <span class="lens"><img id="lens-photo" alt="" draggable="false"></span>
       <svg viewBox="0 0 200 200" aria-hidden="true">
         <path d="M100 2v62M100 136v62M2 100h62M136 100h62"/>
         <path class="ticks" d="M94 24h12M94 38h12M94 52h12M94 148h12M94 162h12M94 176h12M24 94v12M38 94v12M52 94v12M148 94v12M162 94v12M176 94v12"/>
@@ -48,93 +49,31 @@
 
 <main>
 <section class="packages" id="packages">
-  <h2>Two packages, both inside and out</h2>
-  <div class="pair">
-    <article class="basic">
-      <header><h3>Basic</h3><p class="price">$100</p></header>
-      <h4>Exterior</h4>
-      <ul>
-        <li>Exterior detail</li>
-        <li>Tire shine dressing</li>
-        <li>Door jambs wiped down</li>
-        <li>Streak-free exterior glass</li>
-      </ul>
-      <h4>Interior</h4>
-      <ul>
-        <li>Full vacuum: seats, carpets, floor mats, and trunk</li>
-        <li>Wipe-down of dashboard, center console, cup holders, and door panels</li>
-        <li>Streak-free interior glass and mirrors</li>
-      </ul>
-      <a class="btn ghost" href="#book" data-pick="basic">Choose Basic</a>
-    </article>
-    <article class="premium">
-      <header><h3>Premium</h3><p class="price">$140</p></header>
-      <p class="plus">Everything in Basic, plus:</p>
-      <div class="cols">
-        <div>
-          <h4>Exterior</h4>
-          <ul>
-            <li>Chemical decontamination and clay bar treatment</li>
-            <li>High-gloss wax or spray ceramic sealant</li>
-            <li>Exterior black trim restoration and dressing</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Interior</h4>
-          <ul>
-            <li>Deep steam cleaning and sanitization of vents, seams, and crevices</li>
-            <li>Spot shampoo and agitation on carpets, mats, and fabric seats</li>
-            <li>Leather deep clean and UV conditioning</li>
-            <li>UV protectant matte dressing on all interior plastics</li>
-          </ul>
-        </div>
-      </div>
-      <a class="btn white" href="#book" data-pick="premium">Choose Premium</a>
-    </article>
-  </div>
-  <div class="addons">
-    <h3>Add to either package</h3>
-    <p>Pet hair removal <b>+$40</b></p>
-    <p>Ozone odor removal <b>+$20</b></p>
-  </div>
+  <h2 data-text="packagesHeading"></h2>
+  <div class="pair" id="pair"></div>
+  <div class="addons" id="addons"></div>
 </section>
 
 <section class="work" id="work">
   <figure class="wide">
-    <div class="duo">
-      <img src="images/amg-e63s-front.jpg" width="1400" height="1295" loading="lazy" alt="Satin blue Mercedes-AMG sedan from the front, soap suds on the driveway">
-      <img src="images/amg-e63s-rear.jpg" width="1400" height="1295" loading="lazy" alt="The same satin blue Mercedes-AMG from behind">
-    </div>
-    <div class="wide-copy"><h2>Recent work</h2><p>Mercedes-AMG E 63 S</p></div>
+    <div class="duo" id="duo"></div>
+    <div class="wide-copy"><h2 data-text="workHeading"></h2><p data-text="sideBySideCaption"></p></div>
   </figure>
-  <div class="grid">
-    <figure class="l"><img src="images/audi-rs3.jpg" width="1400" height="1114" loading="lazy" alt="Grey Audi with yellow headlight accents, foam on the ground beside it"><figcaption>Audi RS 3</figcaption></figure>
-    <figure class="s"><img src="images/bmw-m4.jpg" width="1170" height="1080" loading="lazy" alt="Black BMW with the sun reflecting off its hood"><figcaption>BMW M4</figcaption></figure>
-    <figure class="s"><img src="images/amg-seat.jpg" width="1100" height="1030" loading="lazy" alt="Clean black leather AMG driver’s seat"><figcaption>Mercedes-AMG leather</figcaption></figure>
-    <figure class="l"><img src="images/corvette-interior.jpg" width="1300" height="1000" loading="lazy" alt="Corvette cockpit with clean dash, wheel and console"><figcaption>Chevrolet Corvette cockpit</figcaption></figure>
-    <figure class="l"><img src="images/mercedes-cls.jpg" width="1180" height="1000" loading="lazy" alt="Black Mercedes-AMG CLS with trees reflected in its hood"><figcaption>Mercedes-AMG CLS</figcaption></figure>
-    <figure class="s"><img src="images/range-rover.jpg" width="1125" height="1000" loading="lazy" alt="Satin black Range Rover at night"><figcaption>Range Rover in satin black</figcaption></figure>
-  </div>
+  <div class="grid" id="grid"></div>
 </section>
 
 <section class="book" id="book">
   <form id="form">
     <div class="fields">
-      <h2>Book your detail</h2>
+      <h2 data-text="bookingHeading"></h2>
       <p class="ask" id="ask"></p>
       <fieldset>
         <legend>Package</legend>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="package" id="p-basic" value="Basic" data-price="100"><span>Basic <b>$100</b></span></label>
-          <label class="opt"><input type="radio" name="package" id="p-premium" value="Premium" data-price="140" checked><span>Premium <b>$140</b></span></label>
-        </div>
+        <div class="opts" id="package-options"></div>
       </fieldset>
       <fieldset>
         <legend>Add-ons</legend>
-        <div class="opts">
-          <label class="opt"><input type="checkbox" name="addon" id="a-pet" value="Pet hair removal" data-price="40"><span>Pet hair removal <b>+$40</b></span></label>
-          <label class="opt"><input type="checkbox" name="addon" id="a-ozone" value="Ozone odor removal" data-price="20"><span>Ozone odor removal <b>+$20</b></span></label>
-        </div>
+        <div class="opts" id="addon-options"></div>
       </fieldset>
       <div class="inputs">
         <label>Your name<input id="name" name="name" autocomplete="name" required></label>
@@ -144,7 +83,7 @@
     </div>
     <div class="summary">
       <p class="total-label">Your total</p>
-      <output class="total" id="total" for="p-basic p-premium a-pet a-ozone">$140</output>
+      <output class="total" id="total"></output>
       <p class="message" id="message"></p>
       <button class="btn white" id="send" type="submit">Copy booking request</button>
       <p class="status" id="status" role="status"></p>
@@ -158,6 +97,7 @@
   <div class="contact" id="contact"></div>
   <a href="#top">Back to top</a>
 </footer>
+<script src="content.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
