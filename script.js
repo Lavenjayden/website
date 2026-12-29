@@ -11,7 +11,7 @@ const $ = id => document.getElementById(id);
 {
   const stage = $('stage'), scope = $('scope'), view = scope.querySelector('.lens img');
   const ZOOM = 1.9;
-  let x = .60, y = .56;            // centre of the scope, as a share of the photo
+  let x = .52, y = .55;            // centre of the scope, as a share of the photo
   let sweep = 0;
 
   const draw = () => {
@@ -45,7 +45,7 @@ const $ = id => document.getElementById(id);
 
   // One slow pass across the car when the page opens.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const end = [x, y], start = [.2, .4], t0 = performance.now();
+    const end = [x, y], start = [.12, .5], t0 = performance.now();
     const step = t => {
       const p = Math.min(1, Math.max(0, (t - t0) / 2200)), k = 1 - Math.pow(1 - p, 3);
       moveTo(start[0] + (end[0] - start[0]) * k, start[1] + (end[1] - start[1]) * k);
