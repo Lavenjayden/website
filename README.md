@@ -26,4 +26,4 @@ There is nothing to build or install.
 | `index.html` | Page layout |
 | `styles.css` | Colours, fonts and spacing |
 | `script.js` | The scope, the booking form and the message customers send |
-| `images/`, `fonts/` | Photos, logo and fonts (both fonts are free for commercial use; licences included) |
+| `images/`, `fonts/` | Photos, logo and font (free for commercial use; licence included) |
