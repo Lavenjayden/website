@@ -1,4 +1,5 @@
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Mr Dafoe";src:url(fonts/mr-dafoe.woff2) format("woff2");font-weight:400;font-display:swap}
 
 :root{
   --ink:#0a101a;      /* page, from the price sheet */
@@ -16,8 +17,21 @@ html{scroll-behavior:smooth}
 body{margin:0;color-scheme:dark;background:var(--ink);color:var(--text);font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3,h4,p,ul,figure,fieldset{margin:0;padding:0;border:0}
-h1,h2,.price,.total,.basic h3,.premium h3{font-stretch:125%;font-weight:750;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
-h2{font-size:clamp(30px,4.2vw,58px)}
+.price,.total{font-stretch:125%;font-weight:750;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+/* Headings: chrome script to match the logo.
+   The padding gives the swashes room, because the metal fill stops at the box edge. */
+h1,h2,h3,h4{
+  position:relative;width:fit-content;max-width:calc(100% + .5em);
+  margin:-.12em -.3em -.2em -.25em;padding:.12em .3em .2em .25em;
+  --lh:1.08;font:400 1em/var(--lh) "Mr Dafoe","Brush Script MT",cursive;text-wrap:balance;
+  color:transparent;-webkit-background-clip:text;background-clip:text;
+  /* One band of metal per line of text, so wrapped lines all shine the same. */
+  background-image:linear-gradient(#dfe7f1,#fff 24%,#c3cddb 46%,#8f9db1 57%,#f4f8fe 68%,#dfe7f1);
+  background-size:100% calc(var(--lh)*1em);background-origin:content-box;
+}
+h1,h2{filter:drop-shadow(0 0 14px #2f8dff80)}
+h1::after,h2::after{content:"";position:absolute;left:0;right:0;bottom:.1em;height:2px;background:linear-gradient(90deg,#62acff00,#62acff 35%,#fff 62%,#62acff 72%,#62acff00)}
+h2{font-size:clamp(46px,6vw,88px)}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--sky);outline-offset:4px}
 .skip{position:absolute;left:-999px;z-index:9;background:#fff;color:#000;padding:12px 18px}
@@ -41,7 +55,7 @@ nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between
 .links a{padding:10px 0;text-decoration:none;font-weight:550}
 .links a:hover,.text-link:hover{color:var(--sky)}
 .pitch{margin-top:auto;padding-top:48px}
-h1{font-size:clamp(38px,4.55vw,72px);text-wrap:wrap}
+h1{--lh:.98;font-size:clamp(54px,6vw,96px)}
 .pitch p{max-width:40ch;margin:24px 0 32px;color:var(--soft);font-size:clamp(17px,1.4vw,20px)}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
 .text-link{padding:12px 0;font-weight:600;text-underline-offset:5px}
@@ -61,17 +75,17 @@ h1{font-size:clamp(38px,4.55vw,72px);text-wrap:wrap}
 
 /* Packages */
 .packages{padding:clamp(72px,10vw,140px) 0 0}
-.packages>h2{padding:0 var(--pad);max-width:16em;margin-bottom:clamp(32px,4.5vw,64px)}
+.packages>h2{margin-left:calc(var(--pad) - .25em);margin-bottom:clamp(28px,4vw,56px);max-width:calc(100% - var(--pad))}
 .pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
 .pair article{display:flex;flex-direction:column;padding:clamp(28px,4vw,60px) var(--pad)}
 .pair article>header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 20px;margin-bottom:12px}
 .basic{background:var(--panel)}
 .premium{background:var(--blue)}
-.pair h3{font-size:clamp(26px,2.5vw,36px)}
+.pair h3{font-size:clamp(46px,4.6vw,68px)}
 .price{font-size:clamp(48px,5.6vw,84px)}
 .premium .price{font-size:clamp(64px,9.4vw,144px)}
-.pair h4{margin:22px 0 6px;font-size:17px;font-weight:700;color:var(--sky)}
-.premium h4{color:#fff}
+.pair h4{margin-top:14px;margin-bottom:0;font-size:31px}
+.premium h3,.premium h4{background-image:linear-gradient(#fff 30%,#cfe0f8 56%,#fff 72%)}
 .plus{font-size:20px;font-weight:650}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,3vw,48px)}
 .pair ul{list-style:none}
@@ -79,8 +93,8 @@ h1{font-size:clamp(38px,4.55vw,72px);text-wrap:wrap}
 .premium li{border-color:#ffffff4d}
 .pair .btn{align-self:flex-start;margin-top:auto}
 .pair ul:last-of-type{margin-bottom:32px}
-.addons{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 40px;padding:28px var(--pad);border-bottom:1px solid var(--line);font-size:19px}
-.addons h3{font-size:19px;font-weight:700}
+.addons{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 40px;padding:28px var(--pad);border-bottom:1px solid var(--line);font-size:19px}
+.addons h3{font-size:34px}
 .addons b{margin-left:8px;color:var(--sky)}
 
 /* Work */
@@ -99,7 +113,7 @@ figcaption{padding-top:10px;color:var(--soft)}
 .book{margin-top:clamp(72px,10vw,140px)}
 .book form{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr)}
 .fields{padding:clamp(40px,6vw,88px) var(--pad);background:var(--panel)}
-.fields h2{margin-bottom:14px}
+.fields h2{margin-bottom:10px}
 .ask{overflow-wrap:anywhere;margin-bottom:28px;color:var(--soft)}
 .ask a,.status a{color:#fff;font-weight:650;text-underline-offset:4px}
 fieldset{margin-bottom:26px}
