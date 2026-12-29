@@ -1,8 +1,9 @@
 /* ---- Your contact details. Fill these in and the site uses them everywhere. ----
    phone:     the booking button opens a pre-written text message
    email:     used for bookings when there is no phone number
-   instagram: your handle, without the @                                          */
-const CONTACT = { phone: '', email: '', instagram: '' };
+   instagram: your handle, without the @. With no phone or email, customers copy
+              the request and paste it into an Instagram message to you          */
+const CONTACT = { phone: '', email: '', instagram: 'sniperdetailing' };
 
 const $ = id => document.getElementById(id);
 
@@ -58,6 +59,14 @@ const $ = id => document.getElementById(id);
 {
   const form = $('form'), KEY = 'sniper-booking';
   const digits = CONTACT.phone.replace(/[^\d+]/g, '');
+  const handle = encodeURIComponent(CONTACT.instagram);
+  const profile = 'https://www.instagram.com/' + handle + '/', dm = 'https://ig.me/m/' + handle;
+  const link = (parent, href, label) => {
+    const a = document.createElement('a');
+    a.href = href; a.textContent = label;
+    if (href.startsWith('https')) { a.target = '_blank'; a.rel = 'noopener'; }
+    parent.append(a);
+  };
   const now = new Date();
   $('day').min = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, '0')).join('-');
 
@@ -97,11 +106,13 @@ const $ = id => document.getElementById(id);
     if (CONTACT.email) { location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Detail booking')}&body=${body}`; return; }
     try {
       await navigator.clipboard.writeText(text());
-      $('status').textContent = 'Copied. Send it to Sniper Detailing to request your spot.';
+      $('status').textContent = 'Copied. ';
     } catch {
       getSelection().selectAllChildren($('message'));
-      $('status').textContent = 'Your browser blocked copying. The request above is selected, so you can copy it yourself.';
+      $('status').textContent = 'Your browser blocked copying. The request above is selected, so you can copy it yourself. ';
     }
+    if (CONTACT.instagram) link($('status'), dm, 'Open Instagram and paste it in a message');
+    else $('status').append('Send it to Sniper Detailing to request your spot.');
   });
   document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => {
     $('p-' + a.dataset.pick).checked = true;
@@ -109,11 +120,12 @@ const $ = id => document.getElementById(id);
   }));
   update();
 
-  const link = (href, label) => {
-    const a = document.createElement('a');
-    a.href = href; a.textContent = label; $('contact').append(a);
-  };
-  if (digits) link('tel:' + digits, CONTACT.phone);
-  if (CONTACT.email) link('mailto:' + CONTACT.email, CONTACT.email);
-  if (CONTACT.instagram) link('https://instagram.com/' + encodeURIComponent(CONTACT.instagram), '@' + CONTACT.instagram);
+  if (digits) link($('contact'), 'tel:' + digits, CONTACT.phone);
+  if (CONTACT.email) link($('contact'), 'mailto:' + CONTACT.email, CONTACT.email);
+  if (CONTACT.instagram) {
+    link($('contact'), profile, 'Instagram @' + CONTACT.instagram);
+    $('ask').append('Questions first? Message ');
+    link($('ask'), dm, '@' + CONTACT.instagram);
+    $('ask').append(' on Instagram.');
+  }
 }
