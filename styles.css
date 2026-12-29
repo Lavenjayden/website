@@ -86,7 +86,7 @@ h1{font-size:clamp(38px,4.55vw,72px);text-wrap:wrap}
 /* Work */
 .work{padding-top:clamp(72px,10vw,140px)}
 .wide{position:relative}
-.wide img{width:100%;height:min(61vw,88vh);object-fit:cover;object-position:50% 52%}
+.wide img{width:100%;height:min(61vw,88vh);object-fit:cover;object-position:50% 45%}
 .wide::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0a101ae6,#0a101a00 45%)}
 .wide-copy{position:absolute;z-index:1;inset:auto var(--pad) clamp(20px,3vw,44px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(24px,3vw,44px) var(--gap);padding:var(--gap) var(--pad) 0}
